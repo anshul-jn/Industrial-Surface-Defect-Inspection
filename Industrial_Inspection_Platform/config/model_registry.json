@@ -1,0 +1,267 @@
+{
+    "models": {
+        "custom_cnn": {
+            "display_name": "Custom Deep Defect CNN (Recommended)",
+            "architecture": "CustomDeepDefectCNN",
+            "task": "classification",
+            "checkpoint_rel_path": "../saved_models/custom_cnn.pth",
+            "input_size": [
+                200,
+                200
+            ],
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.505,
+                    0.505,
+                    0.505
+                ],
+                "std": [
+                    0.208,
+                    0.208,
+                    0.208
+                ]
+            },
+            "classes": [
+                "crazing",
+                "inclusion",
+                "patches",
+                "pitted_surface",
+                "rolled-in_scale",
+                "scratches"
+            ],
+            "total_parameters": 424043,
+            "trainable_parameters": 424043,
+            "historical_test_accuracy": 98.33,
+            "historical_macro_f1": 0.9833,
+            "historical_latency_ms": 0.55,
+            "throughput_fps": 1814.8,
+            "description": "4-stage convolutional hierarchy with Batch Normalization & Global Average Pooling. Highly balanced accuracy and edge throughput.",
+            "limitations": "Trained strictly on hot-rolled steel strip surface defect classes."
+        },
+        "resnet18": {
+            "display_name": "ResNet-18 (Deep Residual)",
+            "architecture": "ResNet18",
+            "task": "classification",
+            "checkpoint_rel_path": "../saved_models/resnet_neu.pth",
+            "input_size": [
+                200,
+                200
+            ],
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.505,
+                    0.505,
+                    0.505
+                ],
+                "std": [
+                    0.208,
+                    0.208,
+                    0.208
+                ]
+            },
+            "classes": [
+                "crazing",
+                "inclusion",
+                "patches",
+                "pitted_surface",
+                "rolled-in_scale",
+                "scratches"
+            ],
+            "total_parameters": 11189210,
+            "trainable_parameters": 11189210,
+            "historical_test_accuracy": 99.44,
+            "historical_macro_f1": 0.9944,
+            "historical_latency_ms": 2.49,
+            "throughput_fps": 401.0,
+            "description": "Deep residual network with identity skip connections eliminating vanishing gradient degradation.",
+            "limitations": "Higher parameter memory footprint (42.7 MB) compared to Custom CNN."
+        },
+        "resnet50": {
+            "display_name": "ResNet-50 (Fine-Tuned)",
+            "architecture": "ResNet50",
+            "task": "classification",
+            "checkpoint_rel_path": "../saved_models/resnet50_finetuned.pth",
+            "input_size": [
+                224,
+                224
+            ],
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                ],
+                "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                ]
+            },
+            "classes": [
+                "crazing",
+                "inclusion",
+                "patches",
+                "pitted_surface",
+                "rolled-in_scale",
+                "scratches"
+            ],
+            "total_parameters": 23573499,
+            "trainable_parameters": 14986246,
+            "historical_test_accuracy": 97.22,
+            "historical_macro_f1": 0.972,
+            "historical_latency_ms": 8.7,
+            "throughput_fps": 114.9,
+            "description": "Deep 50-layer bottleneck residual network pretrained on ImageNet and fine-tuned on NEU-DET Layer4.",
+            "limitations": "Requires 224x224 input and higher latency."
+        },
+        "baseline_cnn": {
+            "display_name": "Baseline CNN (Standard 3-Stage)",
+            "architecture": "BaselineCNN",
+            "task": "classification",
+            "checkpoint_rel_path": "../saved_models/baseline_cnn.pth",
+            "input_size": [
+                200,
+                200
+            ],
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.505,
+                    0.505,
+                    0.505
+                ],
+                "std": [
+                    0.208,
+                    0.208,
+                    0.208
+                ]
+            },
+            "classes": [
+                "crazing",
+                "inclusion",
+                "patches",
+                "pitted_surface",
+                "rolled-in_scale",
+                "scratches"
+            ],
+            "total_parameters": 155558,
+            "trainable_parameters": 155558,
+            "historical_test_accuracy": 93.33,
+            "historical_macro_f1": 0.9313,
+            "historical_latency_ms": 0.38,
+            "throughput_fps": 2609.6,
+            "description": "Standard 3-stage convolutional reference baseline without dropout.",
+            "limitations": "Lower feature representation capacity on subtle micro-cracks."
+        },
+        "innovation_cnn": {
+            "display_name": "Innovation CNN (Mish + Cosine Annealing)",
+            "architecture": "InnovationCNN",
+            "task": "classification",
+            "checkpoint_rel_path": "../saved_models/best_innovation_model.pth",
+            "input_size": [
+                200,
+                200
+            ],
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.505,
+                    0.505,
+                    0.505
+                ],
+                "std": [
+                    0.208,
+                    0.208,
+                    0.208
+                ]
+            },
+            "classes": [
+                "crazing",
+                "inclusion",
+                "patches",
+                "pitted_surface",
+                "rolled-in_scale",
+                "scratches"
+            ],
+            "total_parameters": 155558,
+            "trainable_parameters": 155558,
+            "historical_test_accuracy": 96.67,
+            "historical_macro_f1": 0.965,
+            "historical_latency_ms": 0.4,
+            "throughput_fps": 2500.0,
+            "description": "Controlled innovation baseline enhanced with data augmentation and accelerated optimization.",
+            "limitations": "Compact 3-stage backbone."
+        },
+        "yolo_detector": {
+            "display_name": "Unified Grid Object Detector (YOLO-Style)",
+            "architecture": "UnifiedDefectDetector",
+            "task": "object_detection",
+            "checkpoint_rel_path": "../saved_models/object_detector.pth",
+            "input_size": [
+                200,
+                200
+            ],
+            "grid_size": 10,
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.505,
+                    0.505,
+                    0.505
+                ],
+                "std": [
+                    0.208,
+                    0.208,
+                    0.208
+                ]
+            },
+            "classes": [
+                "crazing",
+                "inclusion",
+                "patches",
+                "pitted_surface",
+                "rolled-in_scale",
+                "scratches"
+            ],
+            "total_parameters": 2755057,
+            "mAP_50": 71.85,
+            "historical_latency_ms": 4.15,
+            "throughput_fps": 240.9,
+            "description": "Single-stage 10x10 spatial grid direct bounding box regressor.",
+            "limitations": "Fixed 10x10 grid resolution can merge tightly clustered adjacent micro-cracks."
+        },
+        "unet_segmenter": {
+            "display_name": "Defect Segmentation U-Net",
+            "architecture": "DefectSegmentationUNet",
+            "task": "semantic_segmentation",
+            "checkpoint_rel_path": "../saved_models/segmentation_model.pth",
+            "input_size": [
+                200,
+                200
+            ],
+            "channels": 3,
+            "normalization": {
+                "mean": [
+                    0.505,
+                    0.505,
+                    0.505
+                ],
+                "std": [
+                    0.208,
+                    0.208,
+                    0.208
+                ]
+            },
+            "total_parameters": 1929839,
+            "mean_iou": 66.71,
+            "dice_coeff": 78.74,
+            "historical_latency_ms": 2.61,
+            "throughput_fps": 383.0,
+            "description": "Encoder-Decoder with lateral skip connections trained under Weakly-Supervised Bounding-Box Pseudo-Masks (WSSS).",
+            "limitations": "Supervised by bounding-box rectangular pseudo-masks; overestimates fine crack boundaries."
+        }
+    }
+}

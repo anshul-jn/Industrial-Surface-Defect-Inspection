@@ -1,0 +1,6 @@
+experiment_id,model_name,parameters,val_acc,test_acc,macro_f1,training_time_sec
+EXP_01,BaselineCNN,155558,0.8778,0.9333,0.9313,41.76
+EXP_02,CustomDeepDefectCNN,422822,1.0,0.9833,0.9833,109.55
+EXP_03,ResNet-18(FineTuned),10496518,0.9944,0.9944,0.9944,46.17
+EXP_01,BaselineCNN,155558,0.8889,0.9556,0.9547,58.5
+EXP_03,ResNet-18(FineTuned),10496518,1.0,1.0000,1.0000,120.83

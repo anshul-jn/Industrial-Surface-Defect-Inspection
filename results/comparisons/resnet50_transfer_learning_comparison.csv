@@ -1,0 +1,4 @@
+Experiment,Pretrained Weights,Frozen Modules,Trainable Params,Non-Trainable Params,Total Params,Training Time (s),Test Accuracy (%),Test Precision (Macro),Test Recall (Macro),Test F1-Score (Macro),Generalization Gap (%)
+Exp A: ResNet-50 Scratch,None (He Normal Init),None (All Unfrozen),23520326,0,23520326,88.7,85.56,0.8616,0.8556,0.852,2.01
+Exp B: ResNet-50 Frozen Backbone,ImageNet-1K (ResNet50_Weights.DEFAULT),"conv1, bn1, layer1, layer2, layer3, layer4",12294,23508032,23520326,45.31,99.44,0.9946,0.9944,0.9944,-1.67
+Exp C: ResNet-50 Fine-Tuned (Layer4 + Head),ImageNet-1K (ResNet50_Weights.DEFAULT),"conv1, bn1, layer1, layer2, layer3",14977030,8543296,23520326,52.21,100.0,1.0,1.0,1.0,-0.49

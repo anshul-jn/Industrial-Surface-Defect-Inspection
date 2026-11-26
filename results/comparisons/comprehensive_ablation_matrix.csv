@@ -1,0 +1,9 @@
+Experimental Trial,Test Accuracy (%),Delta Acc (%),Test Macro F1,Delta F1,Final Train Loss,Training Time (s),Empirical Attribution
+"1. Canonical Baseline (ResNet-18, Aug, Adam, LR=1e-3)",85.56,0.0,0.8504,0.0,0.3654,50.3,Reference Anchor (100% components active)
+2. Ablation: Without Data Augmentation,77.78,-7.78,0.7773,-0.0731,0.7076,77.2,Data Diversity Impact (-7.78% Acc without flips)
+3a. Optimizer: Plain SGD (No Momentum),87.78,2.22,0.8745,0.024,0.5082,73.2,Optimization Gradient Penalty (+2.22% Acc without momentum/adaptivity)
+3b. Optimizer: SGD with Classical Momentum,80.0,-5.56,0.7905,-0.0599,0.4153,88.6,Velocity Traversal Benefit (-5.56% Acc relative to Adam)
+3c. Optimizer: Nesterov Accelerated Gradient,74.44,-11.11,0.7162,-0.1342,0.3866,57.4,Look-Ahead Correction (-11.11% Acc)
+4a. Learning Rate: Conservative (eta = 1e-4),91.67,6.11,0.9162,0.0658,0.2392,58.2,Under-Stepped Learning (+6.11% Acc within 5 epochs)
+4b. Learning Rate: Aggressive (eta = 1e-2),68.89,-16.67,0.6784,-0.1721,1.1657,52.2,Over-Stepped Oscillation (-16.67% Acc due to instability)
+5. Skip Connections: Plain-18 (Shortcuts REMOVED),66.67,-18.89,0.6201,-0.2303,0.7398,48.4,Degradation Penalty (-18.89% Acc without residual highways)

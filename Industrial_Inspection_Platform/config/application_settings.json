@@ -1,0 +1,36 @@
+{
+    "platform_name": "Industrial Surface Quality Intelligence Platform",
+    "subtitle": "Deep Learning-Based Defect Classification, Detection, Segmentation and Quality Assessment",
+    "version": "1.0.0-Academic",
+    "default_classification_model": "custom_cnn",
+    "enable_detection_default": true,
+    "enable_segmentation_default": true,
+    "default_conf_thresh": 0.25,
+    "default_seg_thresh": 0.5,
+    "decision_rules": {
+        "pass": {
+            "max_damage_pct": 0.5,
+            "max_boxes": 0,
+            "description": "No detectable surface defect bounding box and negligible damage area (<0.5%)."
+        },
+        "review": {
+            "max_damage_pct": 10.0,
+            "description": "Localized surface blemish (0.5% - 10.0% area). Suitable for rework or manual inspection sign-off."
+        },
+        "reject": {
+            "min_damage_pct": 10.0,
+            "critical_classes": [
+                "crazing",
+                "rolled-in_scale"
+            ],
+            "description": "Severe structural crack or damage area exceeding 10.0%."
+        }
+    },
+    "ui_theme": {
+        "theme_name": "dark_industrial",
+        "primary_accent": "#00ADB5",
+        "secondary_accent": "#393E46",
+        "background_dark": "#222831",
+        "text_light": "#EEEEEE"
+    }
+}

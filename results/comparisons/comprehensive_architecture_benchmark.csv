@@ -1,0 +1,6 @@
+Model Name,Primary Task,Parameters,Model Size (MB),Mean Latency (ms),Latency Std (ms),Throughput (FPS),Test Performance Metric
+Baseline CNN,Classification,155558,0.6,1.22,0.32,818.5,"Acc: 93.33%, F1: 93.13%"
+Custom Deep CNN,Classification,422822,1.63,1.69,0.25,592.5,"Acc: 98.33%, F1: 98.33%"
+ResNet-18 (Fine-Tuned),Classification,11179590,42.72,8.65,2.86,115.6,"Acc: 99.44%, F1: 99.44%"
+Unified Grid Detector (YOLO),Object Detection,2752555,10.52,4.01,1.32,249.3,"mAP@0.5: 4.37%, F1: 9.65%"
+Defect Segmentation U-Net,Semantic Segmentation,1927009,7.39,6.04,2.97,165.7,"mIoU: 66.71%, Dice: 78.74%"

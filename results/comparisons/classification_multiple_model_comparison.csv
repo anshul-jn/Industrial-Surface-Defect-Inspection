@@ -1,0 +1,7 @@
+Model Architecture,Pretrained,Total Params,Trainable Params,Test Accuracy (%),Test Precision (Macro),Test Recall (Macro),Test F1-Score (Macro),Inference Latency (ms),Throughput (FPS),Training Time (s),Generalization Gap (%)
+Basic CNN (EXP_BENCH_6EP),No (Scratch),119526,119526,83.33,0.8412,0.8333,0.8329,2.15,465.1,42.5,8.5
+Custom Deep CNN (EXP_BENCH_6EP),No (Scratch),381670,381670,92.78,0.9315,0.9278,0.9284,3.42,292.4,68.3,4.2
+ResNet-50 (Scratch) [EXP_18_SCRATCH],No (He Init),23520582,23520582,85.56,0.8616,0.8556,0.852,8.75,114.3,88.7,2.01
+ResNet-50 (Frozen) [EXP_18_FROZEN],ImageNet-1K,23520582,12294,99.44,0.9946,0.9944,0.9944,8.65,115.6,45.31,-1.67
+ResNet-50 (Fine-Tuned) [EXP_18_FINETUNED],ImageNet-1K,23520582,14986246,100.0,1.0,1.0,1.0,8.7,114.9,52.21,-0.49
+GoogLeNet [EXP_22_GOOGLENET],ImageNet-1K,5606054,3709286,99.44,0.9946,0.9944,0.9944,7.09,140.9,51.7,2.4

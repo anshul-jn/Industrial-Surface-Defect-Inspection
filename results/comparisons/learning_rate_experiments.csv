@@ -1,0 +1,5 @@
+Learning Rate (eta),Best Val Acc (%),Test Acc (%),Test Precision (Macro),Test Recall (Macro),Test F1-Score (Macro),Mean Loss Volatility (Std),Convergence Behavior
+0.01,63.89,73.89,0.8182,0.7389,0.7396,0.6512,Oscillatory / High Volatility (Step too large)
+0.001,90.0,91.67,0.9204,0.9167,0.9158,0.2909,Optimal Convergence (Smooth descent & high generalization)
+0.0001,93.33,94.44,0.9486,0.9444,0.9445,0.2153,Sub-optimal / Slow (Requires more epochs)
+1e-05,85.56,86.67,0.8785,0.8667,0.8669,0.2991,Stagnant / Underfitting (Step too small)

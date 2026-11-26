@@ -1,0 +1,15 @@
+torch
+torchvision
+opencv-python
+pillow
+matplotlib
+numpy
+scipy
+scikit-learn
+pandas
+seaborn
+jupyter
+nbformat
+nbconvert
+ipykernel
+tqdm

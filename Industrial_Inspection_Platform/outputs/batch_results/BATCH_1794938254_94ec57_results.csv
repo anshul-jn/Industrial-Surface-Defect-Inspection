@@ -1,0 +1,6 @@
+Batch ID,Item #,Filename,Status,Predicted Defect,Confidence (%),Quality Decision,Inference Latency (ms),Model Key,Error Details
+BATCH_1794938254_94ec57,1,sample_scratches.jpg,SUCCESS,scratches,99.85,REVIEW,678.99,custom_cnn,None
+BATCH_1794938254_94ec57,2,sample_crazing.jpg,SUCCESS,crazing,99.03,REJECT,7.72,custom_cnn,None
+BATCH_1794938254_94ec57,3,temp_corrupt_batch_file.jpg,FAILED,N/A,0.0,REVIEW,0.0,custom_cnn,cannot identify image file 'F:\\Sem_5\\Deep learning Project\\Industrial_Inspection_Platform\\outputs\\temp_corrupt_batch_file.jpg'
+BATCH_1794938254_94ec57,4,sample_patches.jpg,SUCCESS,patches,99.97,REVIEW,1.94,custom_cnn,None
+BATCH_1794938254_94ec57,5,sample_inclusion.jpg,SUCCESS,inclusion,96.4,REVIEW,1.52,custom_cnn,None

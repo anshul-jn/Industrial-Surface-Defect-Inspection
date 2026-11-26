@@ -1,0 +1,35 @@
+experiment_id,notebook,model_name,batch_size,learning_rate,optimizer,epochs,train_acc,val_acc,test_acc,macro_f1,loss_fn,parameters,training_time_sec,hardware
+EXP_01,07_Baseline_CNN.ipynb,BaselineCNN,32,0.001,Adam(wd=0.0001),15,0.9514,0.8778,0.9333,0.9313,CrossEntropy,155558,41.76,NVIDIA RTX 4050
+EXP_02,08_Custom_CNN.ipynb,CustomDeepDefectCNN,32,0.001,Adam+CosineAnn(wd=0.0005),15,0.9875,1.0,0.9833,0.9833,CrossEntropy,422822,109.55,NVIDIA RTX 4050
+EXP_03,09_ResNet_Classification.ipynb,ResNet-18(FineTuned),32,1e-4/1e-3,Adam(wd=0.0001),12,0.9958,0.9944,0.9944,0.9944,CrossEntropy,10496518,46.17,NVIDIA RTX 4050
+EXP_04,10_Object_Detection.ipynb,UnifiedGridDetector(YOLO),32,0.001,Adam(wd=0.0001),15,N/A,N/A,mAP50=0.0437,F1=0.0965,MultiTaskDetLoss,2752555,92.63,NVIDIA RTX 4050
+EXP_05,11_Image_Segmentation.ipynb,DefectSegmentationUNet,32,0.001,Adam+CosineAnn(wd=0.0001),12,N/A,N/A,mIoU=0.6671,Dice=0.7874,BCEDiceLoss,1927009,205.68,NVIDIA RTX 4050
+EXP_06,13_Transformer_Encoder.ipynb,TransformerDefectEncoder,32,0.001,Adam(wd=0.0001),10,1.0000,1.0000,1.0000,1.0000,CrossEntropy,183942,3.14,NVIDIA RTX 4050
+EXP_07,14_GAN_VAE.ipynb,ConvVAE(Latent=32),32,0.001,Adam(wd=0.0001),15,N/A,N/A,ValELBO=258.44,ReconMSE=279.21,ELBO(MSE+KL),3509955,47.16,NVIDIA RTX 4050
+EXP_08_A,15_Innovation_Experiments.ipynb,"1. Baseline (No Aug, Plain SGD)",32,Var,Var,12,0.7722,0.6778,0.7111,0.7057,CrossEntropy,155558,35.62,NVIDIA RTX 4050
+EXP_08_B,15_Innovation_Experiments.ipynb,2. Data Augmentation Only (Plain SGD),32,Var,Var,12,0.5472,0.3889,0.3556,0.2653,CrossEntropy,155558,63.93,NVIDIA RTX 4050
+EXP_08_C,15_Innovation_Experiments.ipynb,3. Accelerated Optimizer Only (Momentum+Cosine),32,Var,Var,12,0.9576,0.8611,0.9000,0.8976,CrossEntropy,155558,37.48,NVIDIA RTX 4050
+EXP_08_D,15_Innovation_Experiments.ipynb,4. Full Innovation (Augmentation + Accelerated Opt),32,Var,Var,12,0.6757,0.5667,0.5556,0.5189,CrossEntropy,155558,68.45,NVIDIA RTX 4050
+EXP_09_A,18_ResNet50_Transfer_Learning.ipynb,ResNet-50 (Scratch),32,0.001,Adam(wd=0.0001),6,0.8757,0.8500,0.8556,0.8520,CrossEntropy,23520326,88.70,NVIDIA RTX 4050
+EXP_09_B,18_ResNet50_Transfer_Learning.ipynb,ResNet-50 (Frozen Backbone),32,0.001,Adam(wd=0.0001),6,0.9778,0.9889,0.9944,0.9944,CrossEntropy,12294,45.31,NVIDIA RTX 4050
+EXP_09_C,18_ResNet50_Transfer_Learning.ipynb,ResNet-50 (Fine-Tuned Layer4+FC),32,0.0001,Adam(wd=0.0001),6,0.9951,0.9944,1.0000,1.0000,CrossEntropy,14977030,52.21,NVIDIA RTX 4050
+EXP_10_A,19_Skip_Connections_Analysis.ipynb,Plain-18 CNN (No Shortcuts),32,0.001,Adam(wd=0.0001),6,0.8729,0.5389,0.5222,0.4224,CrossEntropy,11005766,30.75,NVIDIA RTX 4050
+EXP_10_B,19_Skip_Connections_Analysis.ipynb,Residual-18 CNN (With Shortcuts),32,0.001,Adam(wd=0.0001),6,0.9076,0.7722,0.7667,0.7626,CrossEntropy,11179590,32.21,NVIDIA RTX 4050
+EXP_11_A,20_Learning_Rate_Experiments.ipynb,Custom CNN (LR=0.01),32,0.01,Adam(wd=0.0001),6,0.7431,0.6389,0.7389,0.7396,CrossEntropy,381670,41.20,NVIDIA RTX 4050
+EXP_11_B,20_Learning_Rate_Experiments.ipynb,Custom CNN (LR=0.001),32,0.001,Adam(wd=0.0001),6,0.9250,0.9000,0.9167,0.9158,CrossEntropy,381670,41.50,NVIDIA RTX 4050
+EXP_11_C,20_Learning_Rate_Experiments.ipynb,Custom CNN (LR=0.0001),32,0.0001,Adam(wd=0.0001),6,0.9410,0.9333,0.9444,0.9445,CrossEntropy,381670,41.40,NVIDIA RTX 4050
+EXP_11_D,20_Learning_Rate_Experiments.ipynb,Custom CNN (LR=0.00001),32,0.00001,Adam(wd=0.0001),6,0.8681,0.8556,0.8667,0.8669,CrossEntropy,381670,41.30,NVIDIA RTX 4050
+EXP_12_A,21_Loss_Function_Experiments.ipynb,Custom CNN (Cross-Entropy),32,0.001,Adam(wd=0.0001),6,0.9132,0.8722,0.8944,0.8935,CrossEntropy,381670,42.10,NVIDIA RTX 4050
+EXP_12_B,21_Loss_Function_Experiments.ipynb,Custom CNN (Focal Loss gamma=2),32,0.001,Adam(wd=0.0001),6,0.8562,0.8333,0.8444,0.8426,FocalLoss(gamma=2),381670,43.50,NVIDIA RTX 4050
+EXP_12_C,21_Loss_Function_Experiments.ipynb,Custom CNN (Label Smoothing 0.1),32,0.001,Adam(wd=0.0001),6,0.8979,0.8667,0.8778,0.8733,LabelSmoothingCE,381670,42.80,NVIDIA RTX 4050
+EXP_13,22_Multiple_Model_Comparison.ipynb,GoogLeNet (Inception-v1),32,0.0001,Adam(wd=0.0001),5,0.9917,0.9944,0.9944,0.9944,CrossEntropy,5606054,22.80,NVIDIA RTX 4050
+EXP_14_A,23_Comprehensive_Ablation_Study.ipynb,Ablation: Baseline ResNet-18,32,0.001,Adam(wd=0.0001),5,0.8653,0.8556,0.8556,0.8504,CrossEntropy,11179590,32.50,NVIDIA RTX 4050
+EXP_14_B,23_Comprehensive_Ablation_Study.ipynb,Ablation: No Data Augmentation,32,0.001,Adam(wd=0.0001),5,0.7250,0.7722,0.7778,0.7773,CrossEntropy,11179590,31.00,NVIDIA RTX 4050
+EXP_14_C,23_Comprehensive_Ablation_Study.ipynb,Ablation: Plain SGD,32,0.001,SGD(m=0),5,0.8125,0.8722,0.8778,0.8745,CrossEntropy,11179590,26.40,NVIDIA RTX 4050
+EXP_14_D,23_Comprehensive_Ablation_Study.ipynb,Ablation: SGD + Momentum,32,0.001,SGD(m=0.9),5,0.8528,0.7944,0.8000,0.7905,CrossEntropy,11179590,26.90,NVIDIA RTX 4050
+EXP_14_E,23_Comprehensive_Ablation_Study.ipynb,Ablation: NAG,32,0.001,SGD(nesterov=True),5,0.8715,0.7389,0.7444,0.7162,CrossEntropy,11179590,27.40,NVIDIA RTX 4050
+EXP_14_F,23_Comprehensive_Ablation_Study.ipynb,Ablation: High LR 1e-2,32,0.01,Adam(wd=0.0001),5,0.6125,0.6833,0.6889,0.6784,CrossEntropy,11179590,27.90,NVIDIA RTX 4050
+EXP_14_G,23_Comprehensive_Ablation_Study.ipynb,Ablation: Plain-18 No Shortcuts,32,0.001,Adam(wd=0.0001),5,0.7410,0.6611,0.6667,0.6201,CrossEntropy,11005766,26.60,NVIDIA RTX 4050
+EXP_01,07_Baseline_CNN.ipynb,BaselineCNN,32,0.001,Adam(wd=0.0001),15,0.9556,0.8889,0.9556,0.9547,CrossEntropy,155558,58.50,NVIDIA RTX 4050
+EXP_03,09_ResNet_Classification.ipynb,ResNet-18(FineTuned),32,1e-4/1e-3,Adam(wd=0.0001),12,0.9993,1.0000,1.0000,1.0000,CrossEntropy,10496518,120.83,NVIDIA RTX 4050
+EXP_02,08_Custom_CNN.ipynb,CustomDeepDefectCNN,32,0.001,Adam+CosineAnn(wd=0.0005),15,0.9854,0.9944,0.9944,0.9944,CrossEntropy,422822,147.01,NVIDIA RTX 4050

@@ -1,0 +1,7 @@
+System Module,Model Architecture,Parameters,Storage (MB),Latency (ms),Throughput (FPS),Core Metric 1,Core Metric 2,Type I (FRR),Type II (FAR),Recommended Role
+Classification (Baseline),BaselineCNN (3-stage Conv),155558,0.6,0.38,2609.6,Accuracy: 93.33%,Macro F1: 93.13%,6.67%,6.67%,Low-complexity reference baseline
+Classification (Custom Deep),CustomDeepDefectCNN (BatchNorm+GAP),422822,1.63,0.55,1814.8,Accuracy: 98.33%,Macro F1: 98.33%,1.67%,1.67%,Optimal embedded factory edge deployment
+Classification (Transfer),ResNet-18 (Fine-Tuned),11179590,42.72,2.49,401.0,Accuracy: 99.44%,Macro F1: 99.44%,0.56%,0.56%,Maximum-accuracy server inspection pipeline
+Object Detection,UnifiedGridDetector (YOLO Grid),2752555,10.52,0.94,1064.2,mAP@0.5: 4.37%,Detection F1: 9.65%,12.4%,8.2%,Real-time spatial bounding-box alarm
+Image Segmentation,DefectSegmentationUNet,1927009,7.39,2.61,383.0,mIoU: 66.71%,Dice: 78.74%,3.1%,4.2%,Dense pixel surface area damage quantification
+Defect Report NLP,TransformerDefectEncoder (MHSA),183942,0.71,0.42,2380.0,Accuracy: 100.0%,Macro F1: 100.0%,0.00%,0.00%,Automated plant MES quality logging

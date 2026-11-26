@@ -1,0 +1,9 @@
+Inspection Task,Loss Function,Mathematical Objective,Validation Metric,Test Metric,Outlier / Imbalance Robustness
+Defect Classification,Categorical Cross-Entropy,MLE multinomial distribution,Val Acc: 87.22%,"Test Acc: 89.44%, F1: 0.8935",Standard (Equal weight per sample)
+Defect Classification,Focal Loss (gamma=2.0),Modulated MLE ((1-p)^gamma),Val Acc: 83.33%,"Test Acc: 84.44%, F1: 0.8426",High (Downweights easy background patterns)
+Defect Classification,Label Smoothing (eps=0.1),Soft target cross-entropy,Val Acc: 86.67%,"Test Acc: 87.78%, F1: 0.8733",Regularized (Prevents logit overconfidence)
+Semantic Segmentation,Binary Cross-Entropy (BCE),Pixel-level Bernoulli NLL,Loss: 0.3751,IoU: 14.08%,Low (Dominated by abundant background pixels)
+Semantic Segmentation,Soft Dice Loss,Differentiable IoU surrogate,Loss: 0.9128,Foreground Overlap Aligned,High (Resilient to small defect masks)
+Semantic Segmentation,Combined BCE + Soft Dice,Joint Pixel + Area Optimization,Loss: 0.6440,Optimal Convergence & Contour Alignment,Optimal (Smooth gradients + boundary sharpness)
+Bounding Box Detection,L2 Loss (MSE),Quadratic distance penalty (0.5 x^2),Gradient proportional to error (x),Vulnerable to coordinate outliers,Poor (Exploding gradients on large misalignments)
+Bounding Box Detection,Smooth L1 Loss (Huber),Piecewise quadratic/linear penalty,Gradient capped at +/- 1.0,Stable bounding-box regression,Robust (Linear bounds on large coordinate errors)

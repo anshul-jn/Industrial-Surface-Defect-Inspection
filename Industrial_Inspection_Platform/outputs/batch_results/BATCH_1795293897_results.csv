@@ -1,0 +1,2 @@
+Filename,Status,Predicted Defect,Confidence (%),Quality Decision,Latency (ms)
+sample_patches.jpg,SUCCESS,patches,99.98,REVIEW,3.12

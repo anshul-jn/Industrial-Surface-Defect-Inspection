@@ -1,0 +1,5 @@
+Optimizer,Initial Loss,Final Loss,Epochs to Loss < 1.0,Runtime (seconds),Primary Characteristic
+Batch GD,1.7903,2.081,Not Reached,0.887,"Slow, full-batch exact gradients"
+Mini-Batch SGD,2.7853,1.6532,Not Reached,1.786,"Stochastic variance, computationally lightweight"
+Momentum,5.7539,2.7128,Not Reached,1.662,"Fast acceleration, minor overshooting"
+Nesterov AG,10.0049,3.2046,Not Reached,2.017,"Look-ahead braking, fastest robust convergence"
