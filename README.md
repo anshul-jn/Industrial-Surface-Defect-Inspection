@@ -1,9 +1,5 @@
 # Industrial Surface Defect Inspection Platform
 
-**Course:** Deep Learning (Semester 5)  
-**Project:** Project 02 — Industrial Surface Defect Inspection Platform  
-**Domain:** Manufacturing Quality Control & Computer Vision  
-
 ---
 
 ## 1. Project Overview
